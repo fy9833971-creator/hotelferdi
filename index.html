@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FERDI HOTEL — Luxury Sanctuary & Suites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: rgba(16, 23, 39, 0.72);
+      --bg-input: rgba(8, 12, 22, 0.85);
+      --border: rgba(212, 175, 55, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-light: #f3d078;
+      --grad-gold: linear-gradient(135deg, #f3d078 0%, #d4af37 55%, #b88a1e 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.08), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.1), transparent 45%);
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+    }
+
+    .gold-text {
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--grad-gold);
+      color: #090d16;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.8);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--grad-gold);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 64px 0;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 11, 20, 0.92) 0%, rgba(7, 11, 20, 0.68) 55%, rgba(7, 11, 20, 0.45) 100%),
+        url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.3rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .sec-head p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Rooms Filter & Grid */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--grad-gold);
+      color: #090d16;
+      border-color: transparent;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .room-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .room-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border);
+    }
+
+    .room-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .room-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .room-card:hover .room-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .room-cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .room-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .room-title {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    .room-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .room-desc {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .room-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 14px;
+    }
+
+    .room-price {
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .room-price span {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .room-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Gallery Lightbox */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 200px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border-soft);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Booking Calculator */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card-pad {
+      padding: 26px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .addons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .addon-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin: 12px 0 18px;
+      font-weight: 700;
+    }
+
+    .summary-total .total-val {
+      font-size: 1.4rem;
+      color: var(--gold-light);
+    }
+
+    .voucher-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px dashed var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+      display: none;
+    }
+
+    .voucher-box.show {
+      display: block;
+    }
+
+    /* Modals & Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.7);
+      z-index: 85;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      background: #0b101d;
+      border-left: 1px solid var(--border);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .res-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: rgba(7, 11, 20, 0.97);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      nav.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-actions .btn-outline {
+        display: none;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .rooms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark">F</span>
+        <span class="brand-name">FERDI <span class="gold-text">HOTEL</span></span>
+      </a>
+
+      <nav id="navMenu">
+        <a href="#kamar">Kamar & Suite</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#reservasi">Reservasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="openDrawerBtn">
+          Reservasi Saya (<span id="resCount">0</span>)
+        </button>
+        <a href="#reservasi" class="btn btn-gold btn-sm">Pesan</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <span class="eyebrow">✦ Ferdi Hotel • Private Escape</span>
+      <h1>Ketenangan Elegan di <span class="gold-text">Setiap Malam.</span></h1>
+      <p>Nikmati pengalaman menginap penuh kenyamanan di Ferdi Hotel—mulai dari kamar modern hangat, suite luas dengan pemandangan kota, hingga vila privat dengan kolam renang.</p>
+      <div class="hero-cta">
+        <a href="#reservasi" class="btn btn-gold">Hitung & Pesan Kamar</a>
+        <a href="#kamar" class="btn btn-outline">Jelajahi Kamar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kamar">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Pilihan Kamar & <span class="gold-text">Suite</span></h2>
+        <p>Dirancang dengan pencahayaan hangat, tempat tidur premium, dan fasilitas pilihan untuk liburan maupun perjalanan bisnis.</p>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs"></div>
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Galeri <span class="gold-text">Ferdi Hotel</span></h2>
+        <p>Klik foto untuk melihat tampilan penuh melalui lightbox.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section id="reservasi">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Kalkulator & <span class="gold-text">Reservasi Instan</span></h2>
+        <p>Pilih tanggal check-in dan check-out untuk menghitung total biaya otomatis beserta pajak & layanan 11%.</p>
+      </div>
+
+      <div class="booking-grid">
+        <form class="glass card-pad" id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Nama Lengkap Tamu</label>
+              <input type="text" id="guestName" placeholder="Contoh: Ferdiansyah" required />
+            </div>
+            <div class="form-group">
+              <label for="guestPhone">No. HP / WhatsApp</label>
+              <input type="tel" id="guestPhone" placeholder="081234567890" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="roomSelect">Tipe Kamar</label>
+              <select id="roomSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="guestCount">Jumlah Tamu</label>
+              <select id="guestCount">
+                <option value="1">1 Tamu</option>
+                <option value="2" selected>2 Tamu</option>
+                <option value="3">3 Tamu</option>
+                <option value="4">4 Tamu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkIn">Check-In</label>
+              <input type="date" id="checkIn" required />
+            </div>
+            <div class="form-group">
+              <label for="checkOut">Check-Out</label>
+              <input type="date" id="checkOut" required />
+            </div>
+          </div>
+
+          <label style="margin-bottom: 10px;">Layanan Tambahan (Add-Ons)</label>
+          <div class="addons-list">
+            <label class="addon-item">
+              <span class="addon-left">
+                <input type="checkbox" class="addon-cb" value="120000" data-name="Sarapan Prasmanan" />
+                <span>Sarapan Prasmanan (per malam)</span>
+              </span>
+              <strong style="color: var(--gold-light);">+Rp 120.000</strong>
+            </label>
+            <label class="addon-item">
+              <span class="addon-left">
+                <input type="checkbox" class="addon-cb" value="250000" data-name="Antar-Jemput Bandara VIP" />
+                <span>Antar-Jemput Bandara VIP (sekali jalan)</span>
+              </span>
+              <strong style="color: var(--gold-light);">+Rp 250.000</strong>
+            </label>
+            <label class="addon-item">
+              <span class="addon-left">
+                <input type="checkbox" class="addon-cb" value="450000" data-name="Paket Spa Couple" />
+                <span>Paket Spa Couple (60 menit)</span>
+              </span>
+              <strong style="color: var(--gold-light);">+Rp 450.000</strong>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%;">
+            ✦ Terbitkan Voucher Reservasi
+          </button>
+
+          <div class="voucher-box" id="voucherBox"></div>
+        </form>
+
+        <div class="glass card-pad">
+          <h3 style="font-size: 1.65rem; margin-bottom: 14px;">Ringkasan <span class="gold-text">Biaya</span></h3>
+          <div class="summary-line">
+            <span>Durasi Menginap</span>
+            <strong id="nightsLabel">1 Malam</strong>
+          </div>
+          <div class="summary-line">
+            <span>Subtotal Kamar</span>
+            <span id="roomSubtotal">Rp 0</span>
+          </div>
+          <div class="summary-line">
+            <span>Layanan Tambahan</span>
+            <span id="addonsSubtotal">Rp 0</span>
+          </div>
+          <div class="summary-line">
+            <span>Pajak & Layanan (11%)</span>
+            <span id="taxSubtotal">Rp 0</span>
+          </div>
+          <div class="summary-total">
+            <span>Total Estimasi</span>
+            <span class="total-val" id="grandTotal">Rp 0</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted);">
+            *Voucher reservasi otomatis tersimpan di riwayat browser Anda setelah form dikirim.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> <strong>FERDI HOTEL</strong> • Jl. Kemang Raya No. 88, Jakarta Selatan</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Kamar -->
+  <div class="modal-backdrop" id="roomModal">
+    <div class="glass modal-card" id="roomModalContent"></div>
+  </div>
+
+  <!-- Modal Lightbox Galeri -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="glass modal-card" style="max-width: 780px;">
+      <button class="close-btn" id="closeLightbox">✕</button>
+      <img id="lightboxImg" src="" alt="Preview Galeri" style="width: 100%; max-height: 70vh; object-fit: cover; border-radius: 14px; margin-top: 10px;" />
+      <p id="lightboxCaption" style="margin-top: 12px; color: var(--gold-light); font-weight: 600;"></p>
+    </div>
+  </div>
+
+  <!-- Drawer Reservasi Saya -->
+  <div class="drawer-backdrop" id="resDrawer">
+    <div class="drawer-panel">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h3 style="font-size: 1.6rem;">Reservasi <span class="gold-text">Saya</span></h3>
+          <button class="close-btn" style="position: static;" id="closeDrawer">✕</button>
+        </div>
+        <div id="drawerList"></div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="clearResBtn" style="width: 100%;">
+        Hapus Semua Riwayat
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const KAMAR = [
+      {
+        id: "deluxe-twilight",
+        kategori: "Deluxe Room",
+        nama: "Deluxe Twilight Room",
+        luas: "34 m²",
+        kapasitas: "2 Tamu",
+        harga: 650000,
+        foto: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80",
+        deskripsi: "Kamar modern bernuansa hangat dengan king bed, pencahayaan ambient, dan meja kerja ergonomis.",
+        fasilitas: ["King Bed Premium", "Smart TV 55\"", "Wi-Fi Cepat", "Rain Shower", "Coffee Maker"]
+      },
+      {
+        id: "deluxe-balcony",
+        kategori: "Deluxe Room",
+        nama: "Deluxe Garden Balcony",
+        luas: "38 m²",
+        kapasitas: "2 Tamu",
+        harga: 780000,
+        foto: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
+        deskripsi: "Dilengkapi balkon pribadi menghadap taman hijau tenang dengan kursi santai sore.",
+        fasilitas: ["Balkon Taman Privat", "King Bed", "Minibar", "Bathtub & Shower", "Room Service"]
+      },
+      {
+        id: "exec-suite",
+        kategori: "Executive Suite",
+        nama: "Executive Skyline Suite",
+        luas: "58 m²",
+        kapasitas: "3 Tamu",
+        harga: 1250000,
+        foto: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+        deskripsi: "Suite terpisah dengan ruang tamu elegan dan pemandangan panorama kota di malam hari.",
+        fasilitas: ["Living Room Terpisah", "City View", "Espresso Machine", "Akses Lounge", "Late Check-Out"]
+      },
+      {
+        id: "exec-panorama",
+        kategori: "Executive Suite",
+        nama: "Grand Corner Suite",
+        luas: "66 m²",
+        kapasitas: "3 Tamu",
+        harga: 1450000,
+        foto: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=80",
+        deskripsi: "Sudut ruangan lapang dengan jendela kaca lebar, sofa santai, dan kamar mandi marmer luas.",
+        fasilitas: ["270° Window View", "Bathtub Marmer", "Work Lounge", "Welcome Drink", "Butler On-Call"]
+      },
+      {
+        id: "pres-villa",
+        kategori: "Presidential Villa",
+        nama: "Ferdi Pool Villa",
+        luas: "120 m²",
+        kapasitas: "4 Tamu",
+        harga: 2600000,
+        foto: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80",
+        deskripsi: "Vila eksklusif dengan kolam renang pribadi, dek berjemur, dan privasi maksimal.",
+        fasilitas: ["Private Pool", "Sun Deck", "2 Kamar Tidur", "Dining Area", "VIP Check-In"]
+      },
+      {
+        id: "pres-penthouse",
+        kategori: "Presidential Villa",
+        nama: "Presidential Royal Suite",
+        luas: "165 m²",
+        kapasitas: "4 Tamu",
+        harga: 3400000,
+        foto: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80",
+        deskripsi: "Pengalaman menginap tertinggi di Ferdi Hotel dengan ruang makan pribadi, lounge, dan layanan prioritas.",
+        fasilitas: ["Private Dining", "Panoramic Terrace", "Jacuzzi", "Chauffeur Priority", "24h Concierge"]
+      }
+    ];
+
+    const GALERI = [
+      {
+        src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+        caption: "Fasad & Area Kolam Utama Ferdi Hotel"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80",
+        caption: "Interior Kamar dengan Pencahayaan Hangat"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80",
+        caption: "Lounge & Area Bersantai Tamu"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
+        caption: "Restoran & Fine Dining Ferdi Hotel"
+      }
+    ];
+
+    const KATEGORI = ["Semua", "Deluxe Room", "Executive Suite", "Presidential Villa"];
+    let aktifKategori = "Semua";
+
+    const filterTabs = document.getElementById("filterTabs");
+    const roomsGrid = document.getElementById("roomsGrid");
+    const galleryGrid = document.getElementById("galleryGrid");
+    const roomSelect = document.getElementById("roomSelect");
+    const checkInInput = document.getElementById("checkIn");
+    const checkOutInput = document.getElementById("checkOut");
+    const bookingForm = document.getElementById("bookingForm");
+    const voucherBox = document.getElementById("voucherBox");
+
+    const formatIDR = (val) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(val);
+
+    function renderTabs() {
+      filterTabs.innerHTML = KATEGORI.map(kat => `
+        <button type="button" class="tab-btn ${kat === aktifKategori ? "active" : ""}" data-kat="${kat}">
+          ${kat}
+        </button>
+      `).join("");
+
+      filterTabs.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          aktifKategori = btn.dataset.kat;
+          renderTabs();
+          renderRooms();
+        });
+      });
+    }
+
+    function renderRooms() {
+      const list = aktifKategori === "Semua"
+        ? KAMAR
+        : KAMAR.filter(k => k.kategori === aktifKategori);
+
+      roomsGrid.innerHTML = list.map(k => `
+        <article class="glass room-card">
+          <div class="room-img-wrap">
+            <img src="${k.foto}" alt="${k.nama}" loading="lazy" />
+            <span class="room-cat-badge">${k.kategori}</span>
+          </div>
+          <div class="room-body">
+            <div>
+              <h3 class="room-title">${k.nama}</h3>
+              <div class="room-meta">${k.luas} • Maks. ${k.kapasitas}</div>
+              <p class="room-desc">${k.deskripsi}</p>
+            </div>
+            <div class="room-foot">
+              <div class="room-price">${formatIDR(k.harga)} <span>/ malam</span></div>
+              <div class="room-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="bukaDetail('${k.id}')">Detail</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="pilihKamar('${k.id}')">Pesan</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderRoomSelect() {
+      roomSelect.innerHTML = KAMAR.map(k => `
+        <option value="${k.id}">${k.nama} — ${formatIDR(k.harga)}/malam</option>
+      `).join("");
+    }
+
+    window.pilihKamar = function(id) {
+      roomSelect.value = id;
+      hitungBiaya();
+      document.getElementById("reservasi").scrollIntoView({ behavior: "smooth" });
+    };
+
+    // Modal Detail Kamar
+    const roomModal = document.getElementById("roomModal");
+    const roomModalContent = document.getElementById("roomModalContent");
+
+    window.bukaDetail = function(id) {
+      const k = KAMAR.find(item => item.id === id);
+      if (!k) return;
+      roomModalContent.innerHTML = `
+        <button class="close-btn" id="closeRoomModal">✕</button>
+        <span class="eyebrow" style="margin-bottom: 10px;">${k.kategori}</span>
+        <h3 style="font-size: 2rem; margin-bottom: 12px;">${k.nama}</h3>
+        <img src="${k.foto}" alt="${k.nama}" style="width: 100%; height: 240px; object-fit: cover; border-radius: 14px; margin-bottom: 14px;" />
+        <p style="color: #cbd5e1; margin-bottom: 14px; font-size: 0.94rem;">${k.deskripsi}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;">
+          ${k.fasilitas.map(f => `<span class="tab-btn" style="cursor: default;">✓ ${f}</span>`).join("")}
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-soft); padding-top: 16px;">
+          <div class="room-price">${formatIDR(k.harga)} <span>/ malam</span></div>
+          <button type="button" class="btn btn-gold btn-sm" id="modalBookBtn">Pilih Kamar Ini</button>
+        </div>
+      `;
+      roomModal.classList.add("open");
+      document.getElementById("closeRoomModal").onclick = () => roomModal.classList.remove("open");
+      document.getElementById("modalBookBtn").onclick = () => {
+        roomModal.classList.remove("open");
+        pilihKamar(k.id);
+      };
+    };
+
+    roomModal.addEventListener("click", (e) => {
+      if (e.target === roomModal) roomModal.classList.remove("open");
+    });
+
+    // Galeri & Lightbox
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    galleryGrid.innerHTML = GALERI.map((g, idx) => `
+      <div class="gallery-item" data-idx="${idx}">
+        <img src="${g.src}" alt="${g.caption}" loading="lazy" />
+      </div>
+    `).join("");
+
+    galleryGrid.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const g = GALERI[Number(item.dataset.idx)];
+        lightboxImg.src = g.src;
+        lightboxCaption.textContent = g.caption;
+        lightboxModal.classList.add("open");
+      });
+    });
+
+    document.getElementById("closeLightbox").onclick = () => lightboxModal.classList.remove("open");
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+    });
+
+    // Tanggal Default & Kalkulator
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    const toInputDate = (d) => d.toISOString().split("T")[0];
+
+    checkInInput.min = toInputDate(today);
+    checkOutInput.min = toInputDate(tomorrow);
+    checkInInput.value = toInputDate(today);
+    checkOutInput.value = toInputDate(tomorrow);
+
+    function hitungMalam() {
+      const start = new Date(checkInInput.value);
+      const end = new Date(checkOutInput.value);
+      const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 1;
+    }
+
+    function hitungBiaya() {
+      if (checkOutInput.value <= checkInInput.value) {
+        const nextDay = new Date(checkInInput.value || today);
+        nextDay.setDate(nextDay.getDate() + 1);
+        checkOutInput.value = toInputDate(nextDay);
+      }
+      checkOutInput.min = toInputDate(new Date(new Date(checkInInput.value).getTime() + 86400000));
+
+      const malam = hitungMalam();
+      const kamar = KAMAR.find(k => k.id === roomSelect.value) || KAMAR[0];
+      const subtotalKamar = kamar.harga * malam;
+
+      let subtotalAddons = 0;
+      const addonsDipilih = [];
+      document.querySelectorAll(".addon-cb:checked").forEach(cb => {
+        const hargaAddon = Number(cb.value);
+        const namaAddon = cb.dataset.name;
+        const totalAddon = namaAddon.includes("per malam") ? hargaAddon * malam : hargaAddon;
+        subtotalAddons += totalAddon;
+        addonsDipilih.push(namaAddon);
+      });
+
+      const pajak = Math.round((subtotalKamar + subtotalAddons) * 0.11);
+      const total = subtotalKamar + subtotalAddons + pajak;
+
+      document.getElementById("nightsLabel").textContent = `${malam} Malam`;
+      document.getElementById("roomSubtotal").textContent = formatIDR(subtotalKamar);
+      document.getElementById("addonsSubtotal").textContent = formatIDR(subtotalAddons);
+      document.getElementById("taxSubtotal").textContent = formatIDR(pajak);
+      document.getElementById("grandTotal").textContent = formatIDR(total);
+
+      return { malam, kamar, subtotalKamar, subtotalAddons, pajak, total, addonsDipilih };
+    }
+
+    roomSelect.addEventListener("change", hitungBiaya);
+    checkInInput.addEventListener("change", hitungBiaya);
+    checkOutInput.addEventListener("change", hitungBiaya);
+    document.querySelectorAll(".addon-cb").forEach(cb => cb.addEventListener("change", hitungBiaya));
+
+    // LocalStorage Riwayat Reservasi
+    const RES_KEY = "ferdi_hotel_reservasi_v1";
+    const resDrawer = document.getElementById("resDrawer");
+    const drawerList = document.getElementById("drawerList");
+    const resCount = document.getElementById("resCount");
+
+    function ambilReservasi() {
+      try {
+        return JSON.parse(localStorage.getItem(RES_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function simpanReservasi(data) {
+      const list = ambilReservasi();
+      list.unshift(data);
+      localStorage.setItem(RES_KEY, JSON.stringify(list));
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      const list = ambilReservasi();
+      resCount.textContent = list.length;
+      if (!list.length) {
+        drawerList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Belum ada reservasi tersimpan.</p>`;
+        return;
+      }
+      drawerList.innerHTML = list.map(r => `
+        <div class="res-item">
+          <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--gold-light); margin-bottom: 4px;">
+            <span>${r.kode}</span>
+            <span>${formatIDR(r.total)}</span>
+          </div>
+          <div style="font-weight: 600;">${r.kamarNama} (${r.malam} malam)</div>
+          <div style="color: var(--text-muted); font-size: 0.8rem;">
+            Tamu: ${r.nama} • ${r.checkIn} s/d ${r.checkOut}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("openDrawerBtn").onclick = () => resDrawer.classList.add("open");
+    document.getElementById("closeDrawer").onclick = () => resDrawer.classList.remove("open");
+    resDrawer.addEventListener("click", (e) => {
+      if (e.target === resDrawer) resDrawer.classList.remove("open");
+    });
+
+    document.getElementById("clearResBtn").onclick = () => {
+      localStorage.removeItem(RES_KEY);
+      renderDrawer();
+    };
+
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("guestName").value.trim();
+      const hp = document.getElementById("guestPhone").value.trim();
+      const tamu = document.getElementById("guestCount").value;
+      const calc = hitungBiaya();
+      const kode = "FRD-" + Math.floor(1000 + Math.random() * 9000);
+
+      const record = {
+        kode,
+        nama,
+        hp,
+        tamu,
+        kamarNama: calc.kamar.nama,
+        malam: calc.malam,
+        checkIn: checkInInput.value,
+        checkOut: checkOutInput.value,
+        addons: calc.addonsDipilih,
+        total: calc.total
+      };
+
+      simpanReservasi(record);
+
+      voucherBox.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <strong style="color: var(--gold-light); font-size: 1rem;">VOUCHER TERBIT • ${kode}</strong>
+          <span style="font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: rgba(34,197,94,0.18); color: #86efac;">Tersimpan</span>
+        </div>
+        <p style="font-size: 0.88rem; color: #e2e8f0;">
+          Atas nama <strong>${nama}</strong> (${tamu} tamu) untuk <strong>${calc.kamar.nama}</strong> (${calc.malam} malam: ${checkInInput.value} → ${checkOutInput.value}).
+        </p>
+        <p style="font-size: 0.92rem; color: var(--gold-light); font-weight: 700; margin-top: 6px;">
+          Total Estimasi: ${formatIDR(calc.total)}
+        </p>
+      `;
+      voucherBox.classList.add("show");
+    });
+
+    // Mobile Menu & Footer Year
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    menuToggle.addEventListener("click", () => navMenu.classList.toggle("open"));
+    navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navMenu.classList.remove("open")));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderTabs();
+    renderRooms();
+    renderRoomSelect();
+    hitungBiaya();
+    renderDrawer();
+  </script>
+</body>
+</html>
